@@ -200,11 +200,11 @@ export default function Home() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 }}
-                  className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tight text-white leading-[1.1]"
+                  className="text-4xl md:text-6xl lg:text-7xl font-heading font-black tracking-tighter text-white leading-[1.1]"
                 >
-                  Fevereiro chegou. <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-300 to-primary animate-gradient-x">
-                    1/12 do ano já virou fumaça.
+                  O ano já começou e você <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-orange-500 to-yellow-500 animate-gradient-x">
+                    continua perdido?
                   </span>
                 </motion.h1>
 
@@ -213,9 +213,9 @@ export default function Home() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="text-lg md:text-xl text-gray-400 max-w-xl leading-relaxed"
+                  className="text-lg md:text-xl text-gray-300 max-w-xl leading-relaxed font-medium"
                 >
-                  Sua meta de 2026 vai ser igual a de 2025 (esquecida) ou você vai instalar um <strong className="text-white">Sistema de Execução</strong>? Acorde segunda com o GPS ligado e apenas siga o passo a passo.
+                  Pare de depender de motivação e promessas vazias. O Vision AI transforma sua meta gigante em um <strong className="text-white">plano de ação diário mastigado</strong> em 2 minutos. Você só precisa acordar e executar.
                 </motion.p>
 
                 {/* Terminal Input & CTA */}
@@ -257,27 +257,27 @@ export default function Home() {
         <section className="py-12 md:py-24 bg-[#0a0a0a] border-y border-white/5 relative">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12 md:mb-16">
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6">Por que 92% dos planos morrem antes do Carnaval?</h2>
-              <p className="text-gray-400">O problema não é você. É o método.</p>
+              <h2 className="text-3xl md:text-5xl font-heading font-black text-white mb-6 tracking-tight">Por que suas metas morrem antes de março?</h2>
+              <p className="text-gray-400 text-lg">O problema não é preguiça. É o método que te ensinaram.</p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
               {[
                 { 
                   title: "A Paralisia da Escolha", 
-                  desc: "Você já salvou 47 posts no Instagram. Comprou 3 cursos. Mas na segunda de manhã, não sabe qual a PRIMEIRA tarefa do dia. Informação sem sistema = Paralisia.", 
+                  desc: "Você já salvou 47 posts no Instagram. Comprou cursos. Mas na segunda de manhã, trava porque não sabe qual a PRIMEIRA coisa a fazer. Muita informação, zero execução.", 
                   icon: AlertTriangle,
                   color: "text-yellow-500"
                 },
                 { 
                   title: "A Ilusão do Movimento", 
-                  desc: "\"Quero faturar 100k\" não é uma meta. É um desejo. Seu cérebro precisa de números, prazos e tarefas. Sem isso, você trabalha muito mas nunca sabe se está avançando.", 
+                  desc: "\"Quero ganhar mais dinheiro\" não é meta, é desejo. Sem um passo a passo claro, você trabalha muito, cansa o dobro e termina a semana no mesmo lugar.", 
                   icon: XCircle,
                   color: "text-red-500"
                 },
                 { 
-                  title: "O Caos do Cotidiano", 
-                  desc: "Planilhas vazias. Post-its perdidos. Você começa segunda motivado e termina sexta se perguntando \"onde foi parar minha semana?\". O urgente sempre ganha do importante.", 
+                  title: "O Caos dos Boletos", 
+                  desc: "A rotina engole seus planos. O urgente sempre ganha do importante. Você promete que 'amanhã vai ser diferente', mas a ansiedade só aumenta.", 
                   icon: Clock,
                   color: "text-orange-500"
                 },
@@ -299,32 +299,32 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center max-w-6xl mx-auto">
               <div className="space-y-8">
-                <h2 className="text-3xl md:text-5xl font-heading font-bold text-white leading-tight">
-                  Não é falta de <span className="text-gray-500 line-through decoration-gray-700 decoration-2">disciplina</span>. <br />
-                  É falta de <span className="text-primary">clareza.</span>
+                <h2 className="text-3xl md:text-5xl font-heading font-black text-white leading-tight tracking-tight">
+                  Não é falta de <span className="text-gray-500 line-through decoration-red-500 decoration-4">disciplina</span>. <br />
+                  É falta de <span className="text-primary">clareza absoluta.</span>
                 </h2>
                 <div className="space-y-6 text-lg text-gray-400">
                   <p>
-                    Empresas de bilhões não fazem "resoluções de ano novo". Elas pegam a meta do Q4 e fazem <strong className="text-white">engenharia reversa</strong> até a tarefa de segunda-feira.
+                    Pessoas de sucesso não acordam motivadas todos os dias. Elas apenas seguem um <strong className="text-white">sistema à prova de falhas</strong>.
                   </p>
                   <p>
-                    O Vision AI faz isso com sua vida profissional:
+                    O Vision AI faz o trabalho pesado por você:
                   </p>
                   <ul className="space-y-4">
                     {[
-                      "Pegamos sua meta (ex: \"Faturar 100k em 2026\")",
-                      "Quebramos em 4 trimestres com marcos claros",
-                      "Dividimos em 12 meses de foco específico",
-                      "Entregamos 52 semanas de tarefas executáveis"
+                      "Você diz onde quer chegar (ex: \"Faturar 10k/mês\")",
+                      "A Inteligência Artificial cria a estratégia",
+                      "Quebra a meta gigante em metas mensais",
+                      "Te entrega o que fazer HOJE, mastigado."
                     ].map((item, i) => (
-                      <li key={i} className="flex items-center gap-3 text-white">
-                        <CheckCircle2 className="h-5 w-5 text-primary flex-shrink-0" />
+                      <li key={i} className="flex items-center gap-3 text-white font-medium">
+                        <CheckCircle2 className="h-6 w-6 text-primary flex-shrink-0" />
                         {item}
                       </li>
                     ))}
                   </ul>
-                  <p className="pt-4 border-t border-white/10 text-sm">
-                    Você para de olhar pro topo da montanha. E foca só no próximo passo. É assim que a ansiedade de "não estar fazendo o suficiente" desaparece.
+                  <p className="pt-4 border-t border-white/10 text-sm font-medium text-gray-300">
+                    Pare de olhar pro topo da montanha e se desesperar. Foque apenas no próximo passo. É assim que a ansiedade some e o resultado aparece.
                   </p>
                 </div>
               </div>
@@ -382,11 +382,11 @@ export default function Home() {
         <section className="py-12 md:py-24 bg-zinc-900/50 border-y border-white/5">
           <div className="container mx-auto px-4">
             <div className="text-center mb-12 md:mb-16 max-w-4xl mx-auto">
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight">
-                O Stack de Crescimento
+              <h2 className="text-3xl md:text-5xl font-heading font-black text-white mb-6 leading-tight tracking-tight">
+                Como funciona na prática?
               </h2>
-              <p className="text-lg text-gray-400">
-                Do objetivo à execução em 3 passos simples.
+              <p className="text-lg text-gray-400 font-medium">
+                Do seu sonho até a execução em 3 passos simples.
               </p>
             </div>
 
@@ -396,9 +396,9 @@ export default function Home() {
                 <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center border border-primary/20 mb-2">
                   <Target className="h-8 w-8 text-primary" />
                 </div>
-                <h3 className="text-xl font-bold text-white">1. O Alvo</h3>
+                <h3 className="text-xl font-bold text-white">1. O Desejo</h3>
                 <p className="text-gray-400 text-sm">
-                  Você define a meta de faturamento.
+                  Você diz o que quer alcançar (ex: ganhar mais, emagrecer, estudar).
                 </p>
               </div>
 
@@ -412,9 +412,9 @@ export default function Home() {
                 <div className="w-16 h-16 rounded-2xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 mb-2">
                   <BrainCircuit className="h-8 w-8 text-blue-500" />
                 </div>
-                <h3 className="text-xl font-bold text-white">2. O Motor</h3>
+                <h3 className="text-xl font-bold text-white">2. A Mágica</h3>
                 <p className="text-gray-400 text-sm">
-                  Nossa IA desenha a estratégia de mercado.
+                  Nossa Inteligência Artificial cria o roteiro completo pra você.
                 </p>
               </div>
 
@@ -430,7 +430,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-bold text-white">3. A Ação</h3>
                 <p className="text-gray-400 text-sm">
-                  Você recebe tarefas diárias práticas.
+                  Você recebe tarefas fáceis e rápidas para fazer todos os dias.
                 </p>
               </div>
             </div>
@@ -572,18 +572,18 @@ export default function Home() {
         <section className="py-16 md:py-24 border-y border-white/5">
           <div className="container mx-auto px-4 max-w-4xl">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-5xl font-heading font-bold text-white">A diferença é brutal.</h2>
+              <h2 className="text-3xl md:text-5xl font-heading font-black text-white px-4">Por que funciona?</h2>
             </div>
             
             <div className="grid md:grid-cols-2 gap-8">
               {/* O Jeito Velho */}
               <div className="p-8 rounded-2xl border border-white/5 bg-gray-900/30 opacity-70">
-                <h3 className="text-xl font-bold text-gray-400 mb-6 border-b border-white/5 pb-4">Planejamento Tradicional</h3>
+                <h3 className="text-xl font-bold text-gray-400 mb-6 border-b border-white/5 pb-4">Do Jeito Antigo</h3>
                 <ul className="space-y-4 text-gray-500">
-                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> 10 horas montando planilha bonita</li>
-                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Metas genéricas ("Vender mais", "Postar todo dia")</li>
-                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Você tem que LEMBRAR de revisar</li>
-                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Resultado: Abandono em 6 semanas</li>
+                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Você compra curso e não assiste</li>
+                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Faz planilhas chatas que nunca abre</li>
+                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Promete "segunda eu começo"</li>
+                  <li className="flex items-center gap-3"><XCircle className="h-5 w-5" /> Resultado: Desiste em 1 mês</li>
                 </ul>
               </div>
 
@@ -594,10 +594,10 @@ export default function Home() {
                   <Sparkles className="h-5 w-5 text-primary" /> Com Vision AI
                 </h3>
                 <ul className="space-y-4 text-gray-300">
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> 15 minutos gerando o plano completo</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> Metas executáveis ("10 DMs/dia para perfis XYZ")</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> O sistema te COBRA semanalmente</li>
-                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> Resultado: Tração real em 11 meses</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> IA monta tudo em 2 minutos</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> Tarefas fáceis todo dia no celular</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> O sistema te lembra do que importa</li>
+                  <li className="flex items-center gap-3"><CheckCircle2 className="h-5 w-5 text-primary" /> Resultado: Você finalmente realiza</li>
                 </ul>
               </div>
             </div>
@@ -607,13 +607,13 @@ export default function Home() {
         {/* --- 6. Quem deve usar (Segmentação) --- */}
         <section className="py-16 md:py-24">
           <div className="container mx-auto px-4 text-center">
-            <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-12">Construído para quem executa</h2>
+            <h2 className="text-3xl md:text-5xl font-heading font-black text-white mb-12 uppercase tracking-tight">Para quem é?</h2>
             <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {[
-                { icon: Briefcase, title: "Freelancers", desc: "Sair do \"mês bom, mês ruim\" e ter previsibilidade." },
-                { icon: Users, title: "Agências", desc: "Estruturar processos antes de contratar (e quebrar depois)." },
-                { icon: TrendingUp, title: "Empreendedores Digitais", desc: "Parar de comprar curso e começar a APLICAR o que já sabe." },
-                { icon: Target, title: "CLTs Planejando a Saída", desc: "Construir renda paralela sem largar o emprego de cabeça." },
+                { icon: Briefcase, title: "Autônomos", desc: "Pra quem vive de 'bico' e quer ter renda fixa todo mês." },
+                { icon: Users, title: "Pequenos Negócios", desc: "Donos de loja, delivery ou serviços que querem crescer." },
+                { icon: TrendingUp, title: "Quem quer Renda Extra", desc: "Começar algo novo sem largar o emprego atual." },
+                { icon: Target, title: "Sonhadores", desc: "Pra quem tem muitas ideias mas nunca tira do papel." },
               ].map((item, i) => (
                 <div key={i} className="p-6 rounded-xl border border-white/5 bg-gray-900/50 hover:bg-gray-900 transition-colors">
                   <div className="w-10 h-10 mx-auto bg-white/5 rounded-full flex items-center justify-center mb-4 text-gray-300">
@@ -643,10 +643,10 @@ export default function Home() {
                     Oferta Exclusiva
                   </div>
 
-                  <h2 className="text-2xl md:text-3xl font-heading font-bold text-white mb-2 mt-4">
+                  <h2 className="text-2xl md:text-3xl font-heading font-black text-white mb-2 mt-4 uppercase tracking-tight">
                     Vision AI Pro
                   </h2>
-                  <p className="text-gray-400 text-sm">O GPS do seu crescimento profissional.</p>
+                  <p className="text-gray-400 text-sm font-medium">O sistema definitivo para quem cansou de tentar e falhar.</p>
                   
                   <div className="my-8 py-6 border-y border-white/5 bg-white/[0.02] -mx-8 md:-mx-12">
                     <div className="text-center space-y-1">
@@ -769,15 +769,15 @@ export default function Home() {
               Tempo esgotando
             </div>
 
-            <h2 className="text-4xl md:text-7xl font-heading font-bold text-white mb-8 tracking-tight leading-none">
-              Janeiro já foi.<br/>
-              <span className="text-transparent bg-clip-text bg-gradient-to-br from-white to-gray-500">
-                Fevereiro está acabando.
+            <h2 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 tracking-tighter leading-none uppercase">
+              Chega de <br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-br from-red-500 to-orange-600">
+                desculpas.
               </span>
             </h2>
             
-            <p className="text-xl md:text-2xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-              A diferença entre quem realiza e quem só sonha é o <strong className="text-white">método</strong>. Você vai deixar mais um ano escorrer pelas mãos ou vai assumir o controle agora?
+            <p className="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
+              Promessa de ano novo não paga boleto. Você vai continuar empurrando a vida com a barriga ou vai assumir o controle hoje?
             </p>
             
             <div className="flex flex-col items-center gap-6">

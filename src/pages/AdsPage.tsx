@@ -2,7 +2,7 @@ import { useState, useRef, useCallback } from "react"
 import type { RefObject } from "react"
 import { Card } from "@/components/ui/Card"
 import { Button } from "@/components/ui/Button"
-import { Target, Users, Megaphone, Copy, Check, Zap, Fingerprint, Download, Image as ImageIcon, XCircle, AlertTriangle } from "lucide-react"
+import { Target, Users, Megaphone, Copy, Check, Zap, Fingerprint, Download, Image as ImageIcon, XCircle, AlertTriangle, Receipt, Flame, Brain, TrendingUp, Clock, ArrowRight } from "lucide-react"
 import { toPng } from 'html-to-image'
 
 // Dados da Estratégia
@@ -45,6 +45,82 @@ const STRATEGY = {
       hook: "Sua meta vai morrer (de novo)?",
       script: "Fevereiro acabando. Sua meta de 2026 tá igual a de 2025? (Esquecida numa planilha que você abriu 1x?) Empresas de bilhões não fazem 'resoluções'. Elas fazem ENGENHARIA REVERSA. Vision AI faz isso com sua vida em 15 minutos. Você fala: 'Quero faturar 80k em 2026'. A IA cospe: 52 semanas de ações práticas. Não é motivação. É um GPS que te cobra toda semana.",
       cta: "Começar Agora"
+    }
+  ]
+}
+
+// Dados da Estratégia Pós-Carnaval (Povão)
+const STRATEGY_CARNAVAL = {
+  offer: {
+    name: "Vision AI Planner - Especial Pós-Carnaval",
+    price: "R$ 49,90",
+    promise: "O ano finalmente começou. Transforme suas promessas em um plano de ação hoje.",
+    pain: "A sensação de que o ano está passando e a vida continua na mesma."
+  },
+  audiences: [
+    {
+      name: "Povão (Broad / Aberto)",
+      interests: ["Nenhum (Deixe o algoritmo trabalhar)"],
+      pain: "Gastou no carnaval, tá com a corda no pescoço e precisa focar na vida.",
+      hook: "A desculpa do 'depois do carnaval' acabou. E agora?"
+    }
+  ],
+  ads: [
+    {
+      type: "Imagem Estática (Choque de Realidade)",
+      hook: "O Carnaval acabou. E a sua desculpa também.",
+      script: "Acabou a folia, acabou a desculpa do 'depois do carnaval eu resolvo'. O ano começou pra valer. Você vai continuar empurrando com a barriga ou vai fazer 2026 ser diferente? O Vision AI pega aquela sua meta que tá só na cabeça e transforma num plano de ação mastigado. O que fazer hoje, amanhã e depois. Sem complicação.",
+      cta: "Começar Meu Plano"
+    },
+    {
+      type: "Imagem Estática (Dor Financeira/Foco)",
+      hook: "Boleto não pula carnaval.",
+      script: "A quarta-feira de cinzas chegou e os boletos também. Tá na hora de focar no que bota dinheiro no bolso e faz sua vida andar. Chega de ficar perdido sem saber por onde começar. O Vision AI é o seu assistente pessoal que organiza sua vida e te diz exatamente o que fazer todo dia pra bater suas metas.",
+      cta: "Testar 7 Dias Grátis"
+    },
+    {
+      type: "Imagem Estática (Punch Tipográfico Povão)",
+      hook: "Promessa não muda de vida. Atitude sim.",
+      script: "Todo ano você promete que vai ser diferente. Aí chega março e tá tudo igual. Quebre esse ciclo hoje. O Vision AI usa inteligência artificial pra criar um roteiro passo a passo da sua meta. É só seguir o GPS. Pare de prometer e comece a executar.",
+      cta: "Mudar de Vida Agora"
+    }
+  ]
+}
+
+// Dados da Estratégia Alta Conversão (Gatilhos Mentais Fortes)
+const STRATEGY_HIGH_CONVERTING = {
+  offer: {
+    name: "Vision AI Planner - Alta Conversão",
+    price: "R$ 49,90",
+    promise: "O sistema definitivo para quem cansou de tentar e falhar.",
+    pain: "A exaustão mental de tentar se organizar e acabar mais confuso do que antes."
+  },
+  audiences: [
+    {
+      name: "Público Quente / Lookalike",
+      interests: ["Desenvolvimento Pessoal", "Gestão de Tempo", "Investimentos"],
+      pain: "Já tentaram de tudo, compram cursos, mas não aplicam.",
+      hook: "O problema não é você. É o método que te ensinaram."
+    }
+  ],
+  ads: [
+    {
+      type: "Imagem Estática (O Segredo do 1%)",
+      hook: "Por que 99% desistem em março?",
+      script: "A maioria das pessoas depende de motivação para alcançar metas. O problema? A motivação acaba rápido. O 1% que realmente enriquece e muda de vida não usa motivação. Eles usam SISTEMAS. O Vision AI é o sistema que pensa por você. Ele pega sua meta gigante e quebra em micro-tarefas diárias. Você só precisa acordar e executar.",
+      cta: "Descobrir o Sistema"
+    },
+    {
+      type: "Imagem Estática (Antes vs Depois)",
+      hook: "Sua mente: Antes vs Depois",
+      script: "Antes: 10 abas abertas, 3 cadernos, Notion bagunçado, ansiedade no domingo à noite. Depois do Vision AI: 1 único lugar. Clareza absoluta do que fazer na segunda-feira. A Inteligência Artificial organiza sua vida para que você possa focar apenas em executar e ter resultados. Qual lado você escolhe?",
+      cta: "Ter Clareza Agora"
+    },
+    {
+      type: "Imagem Estática (O Caminho 'Preguiçoso')",
+      hook: "Planeje seu ano em 2 minutos.",
+      script: "Você não precisa passar o final de semana inteiro quebrando a cabeça para montar um plano de ação. Deixe a Inteligência Artificial fazer o trabalho pesado. Você só diz onde quer chegar. O Vision AI cospe o roteiro exato, semana a semana. É quase injusto com quem ainda planeja no papel.",
+      cta: "Gerar Plano em 2 Minutos"
     }
   ]
 }
@@ -248,6 +324,333 @@ const CreativeGenerator = () => {
   )
 }
 
+const CreativeGeneratorCarnaval = () => {
+  const ref1 = useRef<HTMLDivElement>(null)
+  const ref2 = useRef<HTMLDivElement>(null)
+  const ref3 = useRef<HTMLDivElement>(null)
+
+  const downloadCreative = useCallback(async (ref: RefObject<HTMLDivElement | null>, name: string) => {
+    if (ref.current === null) return
+
+    try {
+      const dataUrl = await toPng(ref.current, { cacheBust: true, pixelRatio: 2 })
+      const link = document.createElement('a')
+      link.download = `${name}.png`
+      link.href = dataUrl
+      link.click()
+    } catch (err) {
+      console.error(err)
+    }
+  }, [])
+
+  return (
+    <div className="space-y-8">
+      <div className="grid lg:grid-cols-3 gap-8">
+        
+        {/* Creative 1: Choque de Realidade */}
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground font-medium text-center">Criativo 1: "Choque de Realidade"</p>
+          <div className="border border-white/10 rounded-lg overflow-hidden bg-background max-w-[360px] mx-auto shadow-2xl">
+             <div ref={ref1} className="w-[360px] h-[360px] relative bg-gradient-to-b from-zinc-900 to-black flex flex-col p-6 overflow-hidden">
+                
+                {/* Top Alert */}
+                <div className="flex justify-center mb-6 mt-2">
+                  <div className="bg-red-600 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full flex items-center gap-1.5 shadow-[0_0_15px_rgba(220,38,38,0.5)]">
+                    <Flame className="w-3 h-3" /> Alerta
+                  </div>
+                </div>
+
+                {/* Central Focus */}
+                <div className="relative z-10 flex flex-col h-full text-center">
+                   <h2 className="text-4xl font-heading font-black text-white leading-none mb-2 uppercase">
+                     O Carnaval <br/>
+                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-red-600">Acabou.</span>
+                   </h2>
+                   
+                   <p className="text-zinc-400 font-medium text-lg leading-tight mb-6">
+                     E a desculpa do <br/>
+                     <span className="text-white font-bold bg-white/10 px-1">"depois eu vejo"</span> também.
+                   </p>
+
+                   {/* Battery/Time Visual */}
+                   <div className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 mt-auto mb-4 shadow-inner">
+                     <div className="flex justify-between text-xs text-zinc-500 font-bold mb-2 uppercase">
+                       <span>Ano de 2026</span>
+                       <span className="text-red-500">15% Perdido</span>
+                     </div>
+                     <div className="h-3 bg-zinc-950 rounded-full overflow-hidden border border-zinc-800">
+                       <div className="h-full w-[15%] bg-red-600 relative">
+                         <div className="absolute inset-0 bg-white/20 animate-pulse"></div>
+                       </div>
+                     </div>
+                   </div>
+                </div>
+
+                {/* Footer */}
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black via-black to-transparent pt-8 pb-4 text-center">
+                   <p className="text-[11px] text-zinc-300 font-bold uppercase tracking-wide">
+                     A IA monta seu plano em 2 min.
+                   </p>
+                </div>
+             </div>
+          </div>
+          <Button onClick={() => downloadCreative(ref1, 'vision-carnaval-1-choque')} className="w-full gap-2" variant="outline">
+            <Download className="w-4 h-4" /> Baixar (Choque)
+          </Button>
+        </div>
+
+        {/* Creative 2: Boleto não pula carnaval */}
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground font-medium text-center">Criativo 2: "Dor Financeira"</p>
+          <div className="border border-white/10 rounded-lg overflow-hidden bg-background max-w-[360px] mx-auto shadow-2xl">
+             <div ref={ref2} className="w-[360px] h-[360px] relative bg-zinc-100 overflow-hidden flex flex-col justify-between">
+                
+                {/* Header Text */}
+                <div className="p-6 pb-0 text-center z-10 mt-4">
+                   <h2 className="text-zinc-900 text-3xl font-black uppercase leading-none tracking-tighter">
+                     A folia <br/>passou.
+                   </h2>
+                   <p className="text-red-600 font-bold text-xl mt-1 uppercase tracking-tight">
+                     A realidade bateu.
+                   </p>
+                </div>
+
+                {/* Notification Mockup (Floating) */}
+                <div className="mx-4 my-auto relative z-20">
+                   <div className="bg-white rounded-2xl p-4 shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-zinc-200 transform -rotate-2">
+                     <div className="flex items-center gap-3 mb-3">
+                       <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
+                         <Receipt className="w-5 h-5 text-red-600" />
+                       </div>
+                       <div>
+                         <p className="text-xs text-zinc-500 font-bold uppercase">Notificação do Banco</p>
+                         <p className="text-sm font-bold text-zinc-900">Boleto Vencendo Hoje</p>
+                       </div>
+                     </div>
+                     <div className="bg-zinc-50 rounded-lg p-3 border border-zinc-100">
+                       <p className="text-2xl font-black text-zinc-900">R$ 1.450,00</p>
+                     </div>
+                   </div>
+                   
+                   {/* Solution Tag */}
+                   <div className="absolute -bottom-4 -right-2 bg-green-500 text-white px-4 py-2 rounded-xl shadow-lg transform rotate-3 border-2 border-white">
+                     <p className="text-xs font-bold uppercase">Hora de focar nas metas 🎯</p>
+                   </div>
+                </div>
+
+                {/* Footer */}
+                <div className="bg-zinc-900 p-5 text-center">
+                   <p className="text-sm text-white font-medium">
+                     O Vision AI te dá o <span className="text-green-400 font-bold">passo a passo</span> pra você sair do zero.
+                   </p>
+                </div>
+             </div>
+          </div>
+          <Button onClick={() => downloadCreative(ref2, 'vision-carnaval-2-boleto')} className="w-full gap-2" variant="outline">
+             <Download className="w-4 h-4" /> Baixar (Boleto)
+          </Button>
+        </div>
+
+        {/* Creative 3: Punch Tipográfico Povão */}
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground font-medium text-center">Criativo 3: "Punch Povão"</p>
+          <div className="border border-white/10 rounded-lg overflow-hidden bg-background max-w-[360px] mx-auto shadow-2xl">
+             <div ref={ref3} className="w-[360px] h-[360px] relative bg-[#FFD700] flex flex-col justify-center p-8 overflow-hidden text-center">
+                
+                {/* Top */}
+                <div className="mb-6">
+                  <div className="inline-block bg-black text-[#FFD700] text-xs font-black uppercase tracking-widest px-3 py-1 transform -skew-x-12">
+                    Chega de desculpa
+                  </div>
+                </div>
+
+                {/* Middle */}
+                <div className="space-y-2 mb-8">
+                   <h2 className="text-4xl font-black text-black leading-[1.1] uppercase tracking-tighter">
+                     Promessa <br/>
+                     de ano novo <br/>
+                     <span className="bg-black text-white px-2 leading-relaxed">não paga</span> <br/>
+                     boleto.
+                   </h2>
+                </div>
+
+                {/* Bottom */}
+                <div>
+                   <p className="text-black/80 text-sm font-bold mb-4 leading-tight">
+                     Tenha um plano de ação real feito por Inteligência Artificial.
+                   </p>
+                   
+                   <div className="bg-black text-white font-bold uppercase text-sm py-3 rounded-lg shadow-[0_5px_0_rgba(0,0,0,0.5)] transform active:translate-y-1 active:shadow-none transition-all">
+                     Testar Grátis Agora
+                   </div>
+                </div>
+             </div>
+          </div>
+          <Button onClick={() => downloadCreative(ref3, 'vision-carnaval-3-povao')} className="w-full gap-2" variant="outline">
+            <Download className="w-4 h-4" /> Baixar (Povão)
+          </Button>
+        </div>
+
+      </div>
+    </div>
+  )
+}
+
+const CreativeGeneratorHighConverting = () => {
+  const ref1 = useRef<HTMLDivElement>(null)
+  const ref2 = useRef<HTMLDivElement>(null)
+  const ref3 = useRef<HTMLDivElement>(null)
+
+  const downloadCreative = useCallback(async (ref: RefObject<HTMLDivElement | null>, name: string) => {
+    if (ref.current === null) return
+
+    try {
+      const dataUrl = await toPng(ref.current, { cacheBust: true, pixelRatio: 2 })
+      const link = document.createElement('a')
+      link.download = `${name}.png`
+      link.href = dataUrl
+      link.click()
+    } catch (err) {
+      console.error(err)
+    }
+  }, [])
+
+  return (
+    <div className="space-y-8">
+      <div className="grid lg:grid-cols-3 gap-8">
+        
+        {/* Creative 1: O Segredo do 1% */}
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground font-medium text-center">Criativo 1: "O Segredo do 1%"</p>
+          <div className="border border-white/10 rounded-lg overflow-hidden bg-background max-w-[360px] mx-auto shadow-2xl">
+             <div ref={ref1} className="w-[360px] h-[360px] relative bg-zinc-950 flex flex-col p-8 overflow-hidden border border-zinc-800">
+                
+                {/* Top Badge */}
+                <div className="mb-6">
+                  <span className="bg-blue-500/20 text-blue-400 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-blue-500/30">
+                    Mentalidade
+                  </span>
+                </div>
+
+                {/* Content */}
+                <div className="relative z-10 flex flex-col h-full">
+                   <h2 className="text-3xl font-heading font-bold text-white leading-tight mb-4">
+                     Por que <span className="text-red-500">99%</span> desistem em março?
+                   </h2>
+                   
+                   <div className="space-y-3 mb-6">
+                     <div className="flex items-start gap-2 opacity-50">
+                       <XCircle className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+                       <p className="text-sm text-zinc-400 leading-tight">Eles dependem de motivação (que acaba rápido).</p>
+                     </div>
+                     <div className="flex items-start gap-2">
+                       <Check className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+                       <p className="text-sm text-white font-medium leading-tight">O 1% usa <span className="text-blue-400">SISTEMAS</span> que pensam por eles.</p>
+                     </div>
+                   </div>
+
+                   {/* Bottom Graphic */}
+                   <div className="mt-auto bg-gradient-to-r from-blue-600 to-purple-600 p-4 rounded-xl shadow-lg flex items-center justify-between">
+                     <div>
+                       <p className="text-white text-xs font-bold uppercase mb-1">Vision AI Planner</p>
+                       <p className="text-blue-100 text-[10px]">O sistema do 1%</p>
+                     </div>
+                     <Brain className="w-6 h-6 text-white opacity-80" />
+                   </div>
+                </div>
+             </div>
+          </div>
+          <Button onClick={() => downloadCreative(ref1, 'vision-high-1-segredo')} className="w-full gap-2" variant="outline">
+            <Download className="w-4 h-4" /> Baixar (O Segredo)
+          </Button>
+        </div>
+
+        {/* Creative 2: Antes vs Depois */}
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground font-medium text-center">Criativo 2: "Antes vs Depois"</p>
+          <div className="border border-white/10 rounded-lg overflow-hidden bg-background max-w-[360px] mx-auto shadow-2xl">
+             <div ref={ref2} className="w-[360px] h-[360px] relative flex flex-col overflow-hidden">
+                
+                {/* Split Screen */}
+                <div className="flex-1 bg-zinc-100 p-6 flex flex-col justify-center relative">
+                  <div className="absolute top-3 left-3 bg-red-500 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded">Antes</div>
+                  <div className="space-y-2 text-center">
+                    <div className="flex justify-center gap-2 mb-2 opacity-40">
+                      <div className="w-6 h-6 bg-zinc-300 rounded" />
+                      <div className="w-6 h-6 bg-zinc-300 rounded" />
+                      <div className="w-6 h-6 bg-zinc-300 rounded" />
+                    </div>
+                    <p className="text-zinc-500 font-bold text-sm">10 apps diferentes</p>
+                    <p className="text-zinc-400 text-xs">Ansiedade e confusão</p>
+                  </div>
+                </div>
+
+                <div className="h-1 bg-zinc-800 w-full relative z-10">
+                  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-zinc-800 text-white rounded-full p-1 border-2 border-white">
+                    <ArrowRight className="w-4 h-4 rotate-90" />
+                  </div>
+                </div>
+
+                <div className="flex-1 bg-zinc-900 p-6 flex flex-col justify-center relative">
+                  <div className="absolute top-3 left-3 bg-green-500 text-white text-[9px] font-bold uppercase px-2 py-0.5 rounded">Depois (Vision AI)</div>
+                  <div className="space-y-2 text-center">
+                    <div className="flex justify-center mb-2">
+                      <div className="w-8 h-8 bg-gradient-to-br from-green-400 to-emerald-600 rounded-lg shadow-lg flex items-center justify-center">
+                        <Zap className="w-4 h-4 text-white" />
+                      </div>
+                    </div>
+                    <p className="text-white font-bold text-sm">1 único plano claro</p>
+                    <p className="text-green-400 text-xs">Foco apenas em executar</p>
+                  </div>
+                </div>
+
+             </div>
+          </div>
+          <Button onClick={() => downloadCreative(ref2, 'vision-high-2-antes-depois')} className="w-full gap-2" variant="outline">
+             <Download className="w-4 h-4" /> Baixar (Antes/Depois)
+          </Button>
+        </div>
+
+        {/* Creative 3: O Caminho Preguiçoso */}
+        <div className="space-y-4">
+          <p className="text-sm text-muted-foreground font-medium text-center">Criativo 3: "O Caminho Mais Fácil"</p>
+          <div className="border border-white/10 rounded-lg overflow-hidden bg-background max-w-[360px] mx-auto shadow-2xl">
+             <div ref={ref3} className="w-[360px] h-[360px] relative bg-gradient-to-br from-indigo-900 to-black flex flex-col justify-center p-8 overflow-hidden text-center border border-indigo-500/20">
+                
+                {/* Icon */}
+                <div className="flex justify-center mb-6">
+                  <div className="w-16 h-16 bg-indigo-500/20 rounded-2xl flex items-center justify-center border border-indigo-500/30 shadow-[0_0_30px_rgba(99,102,241,0.3)]">
+                    <Clock className="w-8 h-8 text-indigo-400" />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="space-y-4 mb-8">
+                   <h2 className="text-3xl font-black text-white leading-tight tracking-tight">
+                     Planeje seu ano em <span className="text-indigo-400">2 minutos.</span>
+                   </h2>
+                   <p className="text-indigo-200/80 text-sm leading-relaxed">
+                     Deixe a Inteligência Artificial fazer o trabalho pesado. Você só diz onde quer chegar.
+                   </p>
+                </div>
+
+                {/* Button Mockup */}
+                <div className="bg-white text-indigo-950 font-bold text-sm py-3 px-6 rounded-full shadow-xl inline-flex items-center justify-center gap-2 mx-auto">
+                  <Zap className="w-4 h-4 text-indigo-600" />
+                  Gerar Meu Plano Agora
+                </div>
+             </div>
+          </div>
+          <Button onClick={() => downloadCreative(ref3, 'vision-high-3-preguicoso')} className="w-full gap-2" variant="outline">
+            <Download className="w-4 h-4" /> Baixar (O Caminho Fácil)
+          </Button>
+        </div>
+
+      </div>
+    </div>
+  )
+}
+
 export default function AdsPage() {
   const [copied, setCopied] = useState<string | null>(null)
   const refLogoDark = useRef<HTMLDivElement>(null)
@@ -406,11 +809,91 @@ export default function AdsPage() {
         <section>
           <div className="flex items-center gap-2 mb-6 text-pink-400">
             <ImageIcon className="w-5 h-5" />
-            <h2 className="text-xs font-bold uppercase tracking-widest">Gerador de Criativos</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest">Gerador de Criativos (Padrão)</h2>
           </div>
           
           <Card className="p-8 border-white/10 bg-black/20">
             <CreativeGenerator />
+          </Card>
+        </section>
+
+        {/* 4.5 Gerador de Criativos Pós-Carnaval */}
+        <section>
+          <div className="flex items-center gap-2 mb-6 text-orange-500">
+            <Flame className="w-5 h-5" />
+            <h2 className="text-xs font-bold uppercase tracking-widest">Campanha Pós-Carnaval (Povão)</h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {STRATEGY_CARNAVAL.ads.map((ad, i) => (
+              <Card key={i} className="overflow-hidden border-white/10 bg-gradient-to-r from-orange-500/10 to-transparent">
+                <div className="p-6">
+                  <div className="flex flex-col gap-2 mb-4">
+                    <div className="bg-orange-500/20 w-fit px-3 py-1 rounded text-orange-400 text-xs font-bold uppercase">
+                      {ad.type}
+                    </div>
+                    <h3 className="font-bold text-white text-lg leading-tight">"{ad.hook}"</h3>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="bg-black/40 p-4 rounded-lg border border-white/5 font-mono text-xs text-gray-300 leading-relaxed">
+                      {ad.script}
+                    </div>
+                    <Button 
+                      variant="outline" 
+                      onClick={() => copyToClipboard(ad.script || "", `ad-carnaval-${i}`)}
+                      className="w-full gap-2 border-white/10 hover:bg-white/10 text-xs"
+                    >
+                      {copied === `ad-carnaval-${i}` ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      Copiar Copy
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="p-8 border-white/10 bg-black/20">
+            <CreativeGeneratorCarnaval />
+          </Card>
+        </section>
+
+        {/* 4.6 Gerador de Criativos Alta Conversão */}
+        <section>
+          <div className="flex items-center gap-2 mb-6 text-blue-400">
+            <TrendingUp className="w-5 h-5" />
+            <h2 className="text-xs font-bold uppercase tracking-widest">Campanha Alta Conversão (Gatilhos Mentais)</h2>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {STRATEGY_HIGH_CONVERTING.ads.map((ad, i) => (
+              <Card key={i} className="overflow-hidden border-white/10 bg-gradient-to-r from-blue-500/10 to-transparent">
+                <div className="p-6">
+                  <div className="flex flex-col gap-2 mb-4">
+                    <div className="bg-blue-500/20 w-fit px-3 py-1 rounded text-blue-400 text-xs font-bold uppercase">
+                      {ad.type}
+                    </div>
+                    <h3 className="font-bold text-white text-lg leading-tight">"{ad.hook}"</h3>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="bg-black/40 p-4 rounded-lg border border-white/5 font-mono text-xs text-gray-300 leading-relaxed">
+                      {ad.script}
+                    </div>
+                    <Button 
+                      variant="outline" 
+                      onClick={() => copyToClipboard(ad.script || "", `ad-high-${i}`)}
+                      className="w-full gap-2 border-white/10 hover:bg-white/10 text-xs"
+                    >
+                      {copied === `ad-high-${i}` ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                      Copiar Copy
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="p-8 border-white/10 bg-black/20">
+            <CreativeGeneratorHighConverting />
           </Card>
         </section>
 
